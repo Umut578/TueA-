@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TueAİ - ChatGPT Tabanlı</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    .container {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      width: 500px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    h1 {
+      color: #38bdf8;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 90%;
+      border: none;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0ea5e9;
+      color: #fff;
+    }
+    .response {
+      margin-top: 20px;
+      background: #334155;
+      padding: 15px;
+      border-radius: 8px;
+      min-height: 40px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TueAİ</h1>
+    <p>Mesajınızı yazın:</p>
+    <input id="userInput" type="text" placeholder="Mesajınızı girin...">
+    <br>
+    <button onclick="askTueAI()">Gönder</button>
+    <div id="aiResponse" class="response"></div>
+  </div>
+
+  <script>
+    async function askTueAI() {
+      const input = document.getElementById("userInput").value;
+      const responseBox = document.getElementById("aiResponse");
+
+      if(input.trim() === "") {
+        responseBox.innerText = "Lütfen bir mesaj yazın.";
+        return;
+      }
+
+      // OpenAI ChatGPT API çağrısı
+      const result = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+          "Authorization": "Bearer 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" // Buraya kendi API anahtarını koy
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini", // ChatGPT tabanlı model
+          messages: [{ role: "user", content: input }]
+        })
+      });
+
+      const data = await result.json();
+      responseBox.innerText = data.choices[0].message.content;
+    }
+  </script>
+</body>
+</html>
