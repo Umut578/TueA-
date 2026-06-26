@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TueAİ Demo</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    .container {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      width: 450px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    h1 {
+      color: #38bdf8;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 90%;
+      border: none;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0ea5e9;
+      color: #fff;
+    }
+    .response {
+      margin-top: 20px;
+      background: #334155;
+      padding: 15px;
+      border-radius: 8px;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TueAİ</h1>
+    <p>Mesajınızı yazın:</p>
+    <input id="userInput" type="text" placeholder="Mesajınızı girin...">
+    <br>
+    <button onclick="runTueAI()">Gönder</button>
+    <div id="aiResponse" class="response"></div>
+  </div>
+
+  <script>
+    function runTueAI() {
+      const input = document.getElementById("userInput").value;
+      const responseBox = document.getElementById("aiResponse");
+
+      if(input.trim() === "") {
+        responseBox.innerText = "Lütfen bir mesaj yazın.";
+        return;
+      }
+
+      // Burada gerçek bir AI modeli veya API bağlanabilir.
+      // Şimdilik sahte bir cevap üretiyoruz:
+      let fakeResponse = "TueAİ cevabı: '" + input + "' mesajını aldım ve işledim.";
+
+      responseBox.innerText = fakeResponse;
+    }
+  </script>
+</body>
+</html>
